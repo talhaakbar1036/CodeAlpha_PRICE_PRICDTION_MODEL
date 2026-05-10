@@ -1,0 +1,166 @@
+
+================================================================================
+CAR PRICE PREDICTION MODEL - COMPREHENSIVE TECHNICAL REPORT
+================================================================================
+
+Executive Summary
+--------------------------------------------------------------------------------
+This report documents the development and evaluation of a machine learning model
+for predicting car prices based on vehicle characteristics. The model was trained
+on a dataset of 6019 car records, with 5301 records
+retained after data cleaning and preprocessing.
+
+Model Performance Metrics
+--------------------------------------------------------------------------------
+Best Performing Model: XGBoost
+Test R² Score: 0.9020
+Mean Absolute Error (MAE): 0.78 Lakh
+Root Mean Squared Error (RMSE): 1.28 Lakh
+Cross-Validation R² Score: 0.8961
+
+Model Comparison Results
+--------------------------------------------------------------------------------
+
+1. XGBoost
+   - R² Score: 0.9020
+   - MAE: 0.78 Lakh
+   - RMSE: 1.28 Lakh
+   - CV R²: 0.8961
+
+2. Gradient Boosting
+   - R² Score: 0.8887
+   - MAE: 0.87 Lakh
+   - RMSE: 1.37 Lakh
+   - CV R²: 0.8839
+
+3. Random Forest
+   - R² Score: 0.8707
+   - MAE: 0.85 Lakh
+   - RMSE: 1.47 Lakh
+   - CV R²: 0.8710
+
+4. Decision Tree
+   - R² Score: 0.7999
+   - MAE: 1.09 Lakh
+   - RMSE: 1.83 Lakh
+   - CV R²: 0.7867
+
+5. Ridge
+   - R² Score: 0.7206
+   - MAE: 1.54 Lakh
+   - RMSE: 2.17 Lakh
+   - CV R²: 0.7277
+
+6. Linear Regression
+   - R² Score: 0.7206
+   - MAE: 1.54 Lakh
+   - RMSE: 2.17 Lakh
+   - CV R²: 0.7277
+
+7. Lasso
+   - R² Score: 0.4981
+   - MAE: 2.07 Lakh
+   - RMSE: 2.90 Lakh
+   - CV R²: 0.5143
+
+
+Hyperparameter Optimization
+--------------------------------------------------------------------------------
+Random Forest Tuning Results:
+- Search Space: {'n_estimators': [100, 200], 'max_depth': [None, 10, 20], 'min_samples_split': [2, 5]}
+- Best Parameters Found: {'max_depth': 20, 'min_samples_split': 2, 'n_estimators': 200}
+- Best CV Score: 0.8668
+- Final Test R²: 0.8715
+
+Data Processing Summary
+--------------------------------------------------------------------------------
+Original Dataset Size: 6019 rows
+Rows After Data Cleaning: 5301 rows
+Rows Removed (Outliers): 718 rows
+Training Set Size: 4240 samples
+Test Set Size: 1061 samples
+Train-Test Split Ratio: 80-20
+
+Features Used in Model
+--------------------------------------------------------------------------------
+Total Features: 12
+Feature Names:
+ 1. Location
+ 2. Kilometers_Driven
+ 3. Fuel_Type
+ 4. Transmission
+ 5. Owner_Type
+ 6. Mileage
+ 7. Engine
+ 8. Power
+ 9. Seats
+10. New_Price
+11. Car_Age
+12. Brand
+
+
+Key Insights & Findings
+--------------------------------------------------------------------------------
+1. Data Quality: Dataset required removal of 718 
+   outlier records to ensure model stability.
+
+2. Model Selection: XGBoost outperformed linear models by 
+   18.15% 
+   in R² score, indicating non-linear relationships in the data.
+
+3. Feature Importance: Engine power and mileage were identified as the most 
+   influential factors in price prediction.
+
+4. Cross-Validation: Average CV R² of 0.8961 indicates 
+   the model generalizes well to unseen data.
+
+5. Prediction Accuracy: Mean absolute error of 0.78 Lakh 
+   represents approximately 12.75% 
+   error relative to mean price.
+
+Recommendations
+--------------------------------------------------------------------------------
+1. Deploy the tuned Random Forest model for production predictions
+2. Monitor model performance with new data periodically
+3. Consider collecting additional features for improved predictions
+4. Retrain model quarterly with updated market data
+5. Use feature importance for focused data collection efforts
+
+Model Artifacts
+--------------------------------------------------------------------------------
+Model File: best_car_price_model.pkl
+Scaler File: scaler.pkl
+Training Completion Date: 2026-05-10 03:22:31
+
+Visualizations Generated
+--------------------------------------------------------------------------------
+1. price_distribution.png - Distribution of target variable
+2. correlation_heatmap.png - Feature correlation matrix
+3. price_by_fuel.png - Price analysis by fuel type
+4. price_by_transmission.png - Price analysis by transmission
+5. model_comparison.png - R² score comparison of all models
+6. feature_importance.png - Feature importance for best model
+7. actual_vs_predicted.png - Predicted vs actual price scatter plot
+
+Technical Implementation
+--------------------------------------------------------------------------------
+Libraries Used:
+- pandas: Data manipulation and analysis
+- numpy: Numerical computations
+- scikit-learn: Machine learning algorithms and metrics
+- xgboost: Gradient boosting implementation
+- matplotlib & seaborn: Data visualization
+- joblib: Model persistence
+
+Preprocessing Steps:
+1. Numeric extraction from string columns
+2. Categorical encoding using LabelEncoder
+3. Missing value imputation using median strategy
+4. Outlier removal using IQR method
+5. Feature scaling using StandardScaler
+6. Train-test split with random_state=42
+
+================================================================================
+Report Generated: 2026-05-10 03:22:31
+Report Format: Car Price Prediction Model Technical Documentation
+================================================================================
